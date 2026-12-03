@@ -40,14 +40,16 @@ Issues = "https://github.com/iwamot/welt-io-openai-agents/issues"
 # unlike a dev extra — is not published in the wheel metadata.
 [dependency-groups]
 dev = [
-    # examples/agent is a standalone deployable; its dependencies are
-    # installed here so lint and type checks cover it against the local
-    # library.
+    # The examples are standalone deployables; their dependencies are
+    # installed here so lint and type checks cover them, and examples/agent
+    # against the local library.
+    "ag-ui-openai-agents==0.2.0",
     "bedrock-agentcore==1.30.0",
     # Pinned even though it arrives through bedrock-agentcore: the example
     # reads the AWS region off it, and a range gives Renovate nothing to
     # bump, which would leave CI on whatever version comes along.
     "boto3==1.44.17",
+    "fastapi==0.165.0",
     "openai-agents==0.26.2",
     # Pinned even though it arrives through openai-agents, for the same
     # reason as boto3: the package declares a range for it, and CI should
@@ -59,6 +61,7 @@ dev = [
     "pip-licenses==6.0.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
+    "uvicorn==0.55.0",
 ]
 
 [build-system]
