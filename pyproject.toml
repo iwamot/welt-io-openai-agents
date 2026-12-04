@@ -48,7 +48,7 @@ dev = [
     # Pinned even though it arrives through bedrock-agentcore: the example
     # reads the AWS region off it, and a range gives Renovate nothing to
     # bump, which would leave CI on whatever version comes along.
-    "boto3==1.44.17",
+    "boto3==1.44.18",
     "fastapi==0.165.0",
     "openai-agents==0.26.2",
     # Pinned even though it arrives through openai-agents, for the same
