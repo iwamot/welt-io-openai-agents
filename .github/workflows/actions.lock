@@ -11,7 +11,7 @@ workflows:
     '.github/workflows/oide.yml': []
     '.github/workflows/release.yml':
         - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
-        - 'step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c'
+        - 'step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab'
     '.github/workflows/renovate.yml': []
     '.github/workflows/validate.yml': []
 dependencies:
@@ -46,8 +46,8 @@ dependencies:
             - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
             - 'astral-sh/attest-action@39b6ce43875c196a579e31635b11aa2a2036384a'
             - 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d'
-    'step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c':
-        ref: 'v2.23.0'
-        commit: 'sha1-aebdcf6156ab6691adf63218240e476564a1ed4c'
+    'step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab':
+        ref: 'v2.24.0'
+        commit: 'sha1-a0aec960f8e7f7f2a0335a089fb53d28a4bedeab'
         owner_id: 88700172
         repo_id: 422287306
