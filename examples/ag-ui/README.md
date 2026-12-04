@@ -1,6 +1,6 @@
 # AG-UI Agent
 
-An OpenAI Agents SDK agent that speaks [AG-UI](https://docs.ag-ui.com), served by [ag-ui-openai-agents](https://pypi.org/project/ag-ui-openai-agents/). Welt talks to it without an adapter, so this example does not use welt-io-openai-agents. See Welt's [Agents That Speak AG-UI](https://github.com/iwamot/welt/blob/main/docs/ag-ui.md).
+An OpenAI Agents SDK agent that speaks [AG-UI](https://docs.ag-ui.com), served by [ag-ui-openai-agents](https://pypi.org/project/ag-ui-openai-agents/). Welt talks to it without an adapter, so this example does not use welt-io-openai-agents. See Welt's [Agents That Speak AG-UI](https://github.com/iwamot/welt/blob/v0.12.0/docs/ag-ui.md).
 
 It can tell the time, put a file in the thread, and ask for approval before a tool runs.
 
@@ -14,7 +14,7 @@ AWS_BEARER_TOKEN_BEDROCK='<your Bedrock API key>' \
   uv run --with ag-ui-openai-agents --with "boto3[crt]" main.py
 ```
 
-The server listens on port 8080. Connect Welt using its [local Quick Start](https://github.com/iwamot/welt#quick-start), with `AGENT_PROTOCOL=ag-ui` in Welt's environment.
+The server listens on port 8080. Connect Welt using its [local Quick Start](https://github.com/iwamot/welt/tree/v0.12.0#quick-start), with `AGENT_PROTOCOL=ag-ui` in Welt's environment.
 
 `MODEL_ID` defaults to `google.gemma-4-31b`, and takes any model the endpoint serves through the Responses API. `BEDROCK_REGION` selects the endpoint's region; unset, it follows boto3's normal region resolution, then `us-east-1`. The default model is not in every region, and one without it answers with a 404 ("does not exist").
 
@@ -39,7 +39,7 @@ aws s3api put-bucket-lifecycle-configuration --bucket '<session-bucket>' \
 
 The agent needs `s3:PutObject` on the bucket's objects under `answered/`. AWS credentials are resolved through the standard SDK chain; `boto3[crt]` supports credentials from `aws login`.
 
-A call too large for Slack's message metadata, such as one that sends a long email, also needs [a bucket on Welt's side](https://github.com/iwamot/welt/blob/main/docs/ag-ui.md#large-approvals).
+A call too large for Slack's message metadata, such as one that sends a long email, also needs [a bucket on Welt's side](https://github.com/iwamot/welt/blob/v0.12.0/docs/ag-ui.md#large-approvals).
 
 ## Deploy
 
